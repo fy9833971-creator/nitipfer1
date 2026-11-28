@@ -1,0 +1,1992 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+    <meta name="theme-color" content="#090D16">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>🔥 PROGRAM NITIP FER – SEMUA BISA NITIP KE GUA!</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            orange: '#FF5500',
+                            amber: '#FF9E00',
+                            dark: '#090D16',
+                            card: '#111827',
+                            electric: '#FACC15',
+                            emerald: '#10B981',
+                            cyan: '#06B6D4'
+                        }
+                    },
+                    animation: {
+                        'float': 'float 3.5s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-6px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #090D16; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #FF5500; }
+
+        /* Glassmorphism & Cyberpunk Neon Accents */
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+        .hero-gradient {
+            background:
+                radial-gradient(circle at 85% 15%, rgba(255, 85, 0, 0.25), transparent 45%),
+                radial-gradient(circle at 15% 85%, rgba(6, 182, 212, 0.16), transparent 45%),
+                radial-gradient(circle at 50% 50%, rgba(250, 204, 21, 0.06), transparent 60%),
+                #090D16;
+        }
+        .vip-border {
+            background: linear-gradient(135deg, #FF5500, #FACC15, #06B6D4);
+            padding: 1.5px;
+        }
+        .chat-bubble-user {
+            border-radius: 18px 18px 4px 18px;
+        }
+        .chat-bubble-fer {
+            border-radius: 18px 18px 18px 4px;
+        }
+
+        /* Mobile Overflow & Touch Target Guardrails */
+        html, body {
+            max-width: 100vw;
+            overflow-x: clip;
+            -webkit-tap-highlight-color: rgba(255, 85, 0, 0.2);
+        }
+        button, a, input, select, textarea, label {
+            touch-action: manipulation;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Custom Range Slider */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            height: 8px;
+            border-radius: 999px;
+            background: #1E293B;
+            border: 1px solid #334155;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 22px;
+            width: 22px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FF5500, #FACC15);
+            cursor: pointer;
+            margin-top: -8px;
+            box-shadow: 0 0 12px rgba(255, 85, 0, 0.6);
+        }
+    </style>
+</head>
+<body class="bg-[#090D16] text-slate-100 font-sans antialiased selection:bg-brand-orange selection:text-white pb-24 md:pb-0">
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div id="toast-container" class="fixed top-20 right-4 left-4 sm:left-auto z-[70] flex flex-col gap-2 pointer-events-none max-w-sm ml-auto"></div>
+
+    <!-- TOP NAVIGATION BAR -->
+    <nav class="fixed top-0 inset-x-0 z-50 glass-panel border-b border-slate-800/90">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+            <!-- Brand Logo (Smooth Scroll to Top) -->
+            <button type="button" onclick="scrollToTop()" class="flex items-center gap-2.5 text-left group focus:outline-none">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-orange to-amber-500 flex items-center justify-center text-white font-display font-black text-xl shadow-lg shadow-brand-orange/30 group-hover:scale-105 transition-transform">
+                    🔥
+                </div>
+                <div>
+                    <div class="font-display font-black text-base sm:text-lg tracking-tight text-white leading-none">
+                        NITIP <span class="text-brand-orange">FER</span>
+                    </div>
+                    <div class="text-[10px] font-bold tracking-wider text-brand-electric uppercase mt-0.5">
+                        Semua Bisa Nitip!
+                    </div>
+                </div>
+            </button>
+
+            <!-- Desktop Navigation Links -->
+            <div class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-300">
+                <a href="#layanan" onclick="playSound('click')" class="hover:text-brand-orange transition-colors">Layanan</a>
+                <a href="#unggulan" onclick="playSound('click')" class="hover:text-brand-electric transition-colors flex items-center gap-1.5">
+                    <span>Unggulan VIP</span>
+                    <span class="px-1.5 py-0.5 text-[10px] font-black bg-brand-electric/20 text-brand-electric rounded-full">PRO</span>
+                </a>
+                <a href="#kalkulator" onclick="playSound('click')" class="hover:text-brand-cyan transition-colors">Kalkulator & Nego</a>
+                <a href="#live-chat" onclick="playSound('click')" class="hover:text-brand-orange transition-colors">Live Chat</a>
+                <a href="#lacak-order" onclick="playSound('click')" class="hover:text-emerald-400 transition-colors">Lacak Order</a>
+            </div>
+
+            <!-- Right Controls: Sound Toggle, Mobile Drawer, CTA -->
+            <div class="flex items-center gap-2">
+                <!-- Web Audio Sound FX Toggle -->
+                <button type="button" id="sound-toggle-btn" onclick="toggleSound()" title="Suara Efek Klik" class="p-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-brand-electric transition active:scale-95" aria-label="Toggle Sound">
+                    <i id="sound-icon" data-lucide="volume-2" class="w-4 h-4"></i>
+                </button>
+
+                <!-- Tracker Shortcut Button -->
+                <button type="button" onclick="jumpToSection('lacak-order')" class="relative inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs sm:text-sm font-bold text-slate-200 transition active:scale-95">
+                    <i data-lucide="radar" class="w-4 h-4 text-emerald-400"></i>
+                    <span class="hidden sm:inline">Lacak</span>
+                    <span id="nav-order-count" class="px-1.5 py-0.5 text-[10px] font-black bg-emerald-500 text-slate-950 rounded-full">1</span>
+                </button>
+
+                <!-- Primary CTA -->
+                <button type="button" onclick="focusOrderForm()" class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl bg-gradient-to-r from-brand-orange to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white text-xs sm:text-sm font-display font-extrabold shadow-lg shadow-brand-orange/30 active:scale-95 transition">
+                    <span>Gas Nitip!</span>
+                    <i data-lucide="zap" class="w-4 h-4 fill-current"></i>
+                </button>
+
+                <!-- Mobile Hamburger Menu Button -->
+                <button type="button" onclick="toggleMobileDrawer()" class="lg:hidden p-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 active:scale-95" aria-label="Menu Navigasi">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MOBILE SLIDE-OVER NAVIGATION DRAWER -->
+    <div id="mobile-drawer" class="fixed inset-0 z-[60] hidden">
+        <div onclick="toggleMobileDrawer()" class="absolute inset-0 bg-slate-950/80 backdrop-blur-sm"></div>
+        <div class="absolute right-0 top-0 bottom-0 w-72 bg-slate-900 border-l border-slate-800 p-5 flex flex-col justify-between shadow-2xl">
+            <div>
+                <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+                    <span class="font-display font-black text-lg text-white">🔥 MENU <span class="text-brand-orange">NITIP FER</span></span>
+                    <button type="button" onclick="toggleMobileDrawer()" class="p-2 rounded-xl bg-slate-800 text-slate-300">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                <div class="mt-5 flex flex-col gap-2 text-sm font-bold">
+                    <button type="button" onclick="mobileNavGo('layanan')" class="flex items-center gap-3 p-3 rounded-xl bg-slate-950/60 hover:bg-slate-800 text-left text-slate-200">
+                        <span>📌</span> <span>Layanan Reguler (8+ Jasa)</span>
+                    </button>
+                    <button type="button" onclick="mobileNavGo('unggulan')" class="flex items-center gap-3 p-3 rounded-xl bg-slate-950/60 hover:bg-slate-800 text-left text-brand-electric">
+                        <span>⭐</span> <span>Program Unggulan VIP</span>
+                    </button>
+                    <button type="button" onclick="mobileNavGo('cara-kerja')" class="flex items-center gap-3 p-3 rounded-xl bg-slate-950/60 hover:bg-slate-800 text-left text-slate-200">
+                        <span>⚡</span> <span>Cara Kerja (4 Langkah)</span>
+                    </button>
+                    <button type="button" onclick="mobileNavGo('kalkulator')" class="flex items-center gap-3 p-3 rounded-xl bg-slate-950/60 hover:bg-slate-800 text-left text-brand-cyan">
+                        <span>🧮</span> <span>Kalkulator & Nego Otomatis</span>
+                    </button>
+                    <button type="button" onclick="mobileNavGo('form-order')" class="flex items-center gap-3 p-3 rounded-xl bg-slate-950/60 hover:bg-slate-800 text-left text-brand-orange">
+                        <span>📝</span> <span>Form Order & WhatsApp</span>
+                    </button>
+                    <button type="button" onclick="mobileNavGo('live-chat')" class="flex items-center gap-3 p-3 rounded-xl bg-slate-950/60 hover:bg-slate-800 text-left text-slate-200">
+                        <span>💬</span> <span>Simulasi Live Chat FER</span>
+                    </button>
+                    <button type="button" onclick="mobileNavGo('lacak-order')" class="flex items-center gap-3 p-3 rounded-xl bg-slate-950/60 hover:bg-slate-800 text-left text-emerald-400">
+                        <span>📦</span> <span>Live Order Tracker</span>
+                    </button>
+                </div>
+            </div>
+            <div class="pt-4 border-t border-slate-800">
+                <button type="button" onclick="toggleMobileDrawer(); shareApp();" class="w-full py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-extrabold text-white flex items-center justify-center gap-2">
+                    <i data-lucide="share-2" class="w-4 h-4 text-brand-orange"></i>
+                    <span>Bagikan Aplikasi Nitip FER</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <header id="top" class="relative pt-24 pb-14 sm:pt-32 sm:pb-20 hero-gradient border-b border-slate-800/80 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-10 items-center">
+                <!-- Left Column -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <!-- Interactive Floating Status Badge -->
+                    <button type="button" onclick="showAvailabilityInfo()" class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-emerald-500/40 shadow-lg shadow-emerald-500/10 mb-6 transition active:scale-95">
+                        <span class="relative flex h-3 w-3">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+                        </span>
+                        <span class="text-xs sm:text-sm font-extrabold tracking-wide text-emerald-400">
+                            ONLINE • SIAP GASSS!
+                        </span>
+                        <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold">
+                            Cek Jadwal
+                        </span>
+                    </button>
+
+                    <h1 class="font-display font-black text-3xl sm:text-5xl lg:text-6xl text-white leading-[1.12] tracking-tight mb-5">
+                        🔥 PROGRAM <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-orange via-amber-400 to-brand-electric">NITIP FER</span><br>
+                        SEMUA BISA NITIP KE GUA! 🔥
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed mb-4">
+                        Layanan bantuan serba bisa buat kalian yang lagi <span class="text-white font-semibold">mager, sibuk, kepepet deadline,</span> atau butuh bantuan urusan apapun. Mau nitip sesuatu, minta tolong, atau bikin project digital? <span class="text-brand-electric font-bold">Tinggal bilang aja!</span>
+                    </p>
+
+                    <div class="inline-block px-4 py-2.5 rounded-2xl bg-slate-900/90 border border-slate-700/80 mb-8">
+                        <p class="text-sm sm:text-base font-bold text-amber-300">
+                            ❤️ "Lo nitip, gua usahain. Lo butuh, gua bantuin!"
+                        </p>
+                    </div>
+
+                    <!-- 3 Required Hero Action Buttons -->
+                    <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-3">
+                        <button type="button" onclick="focusOrderForm()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-gradient-to-r from-brand-orange to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-display font-extrabold text-sm sm:text-base shadow-xl shadow-brand-orange/30 hover:-translate-y-0.5 active:scale-95 transition">
+                            <span>Gas Nitip Sekarang 🔥</span>
+                        </button>
+                        <button type="button" onclick="jumpToSection('unggulan')" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-slate-900 hover:bg-slate-800 text-brand-electric font-display font-extrabold text-sm sm:text-base border border-brand-electric/40 active:scale-95 transition">
+                            <span>Lihat Layanan Unggulan ⭐</span>
+                        </button>
+                        <button type="button" onclick="openChatWithGreeting()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-slate-900 hover:bg-slate-800 text-brand-cyan font-display font-extrabold text-sm sm:text-base border border-brand-cyan/40 active:scale-95 transition">
+                            <span>Chat Langsung 💬</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Column: Express Quick Request Card -->
+                <div class="lg:col-span-5">
+                    <div class="vip-border rounded-3xl shadow-2xl shadow-brand-orange/15 animate-float">
+                        <div class="bg-slate-900 rounded-[22px] p-6 sm:p-7">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-3 py-1 rounded-full bg-brand-orange/20 text-brand-orange text-xs font-extrabold uppercase tracking-wider">
+                                    ⚡ Express Request
+                                </span>
+                                <span class="text-xs text-emerald-400 font-bold">💯 Semua Bisa Nyuruh!</span>
+                            </div>
+                            <h2 class="font-display font-extrabold text-xl sm:text-2xl text-white mb-2">
+                                Lagi Butuh Bantuan Apa?
+                            </h2>
+                            <p class="text-xs sm:text-sm text-slate-400 mb-4">
+                                Ketik langsung keperluan lo, otomatis masuk ke Kalkulator & Form Order!
+                            </p>
+
+                            <textarea id="hero-quick-text" rows="3" placeholder="Contoh: Nitip beliin mie ayam bakso 2 bungkus, atau nitip bikin website landing page..." class="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-brand-orange text-sm text-white p-3.5 placeholder:text-slate-500 outline-none mb-3"></textarea>
+
+                            <div class="flex flex-wrap gap-1.5 mb-4">
+                                <button type="button" onclick="fillHeroQuick('food', 'Nitip beli makan siang & es kopi susu')" class="text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 active:scale-95 transition">🍔 Beli Makan</button>
+                                <button type="button" onclick="fillHeroQuick('courier', 'Nitip ambil & anterin barang/dokumen')" class="text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 active:scale-95 transition">🛵 Ambil Anter</button>
+                                <button type="button" onclick="fillHeroQuick('vip-web', 'Nitip bikin website landing page modern')" class="text-xs px-3 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 active:scale-95 transition">💻 Bikin Web</button>
+                                <button type="button" onclick="fillHeroQuick('vip-accounting', 'Nitip pembukuan akuntansi UMKM bulan ini')" class="text-xs px-3 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/30 active:scale-95 transition">📊 Akuntansi</button>
+                            </div>
+
+                            <button type="button" onclick="processHeroQuick()" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-brand-orange to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-display font-extrabold text-sm sm:text-base shadow-lg shadow-brand-orange/25 flex items-center justify-center gap-2 active:scale-95 transition">
+                                <span>GASSS! Hitung & Buat Order</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- RUNNING SLOGAN TICKER -->
+    <div class="bg-gradient-to-r from-brand-orange via-amber-500 to-brand-orange text-slate-950 py-2.5 px-4">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-6 gap-y-1 text-xs sm:text-sm font-black tracking-wide text-center">
+            <span>💯 SEMUA BISA NYURUH GUA!</span>
+            <span class="hidden sm:inline">•</span>
+            <span>📢 JANGAN SUNGKAN BUAT NITIP, SELAMA MASIH BISA GUA KERJAIN, GASSS!</span>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 space-y-24">
+
+        <!-- =========================================================
+             SECTION 1: LAYANAN REGULER (ALL 8+ ITEMS + FILTER PILLS)
+        ========================================================== -->
+        <section id="layanan" class="scroll-mt-24">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-orange/15 border border-brand-orange/30 text-brand-orange text-xs font-extrabold uppercase tracking-wider mb-3">
+                        <span>📌 Bisa Nitip Apa Aja</span>
+                    </div>
+                    <h2 class="font-display font-black text-2xl sm:text-4xl text-white">
+                        Layanan Reguler <span class="text-brand-orange">Serba Bisa</span>
+                    </h2>
+                    <p class="text-sm text-slate-400 mt-1">Klik layanan manapun untuk otomatis mengisi Kalkulator & Form Order.</p>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div class="flex flex-wrap gap-2" id="category-filters">
+                    <button type="button" onclick="filterRegularServices('all', this)" class="filter-pill active px-4 py-2 rounded-xl text-xs font-extrabold bg-brand-orange text-white shadow-lg shadow-brand-orange/25 transition">
+                        Semua (8)
+                    </button>
+                    <button type="button" onclick="filterRegularServices('kurir', this)" class="filter-pill px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition">
+                        🛵 Harian & Kurir
+                    </button>
+                    <button type="button" onclick="filterRegularServices('belanja', this)" class="filter-pill px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition">
+                        🛒 Belanja & Kuliner
+                    </button>
+                    <button type="button" onclick="filterRegularServices('tugas', this)" class="filter-pill px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition">
+                        📚 Tugas & Dokumen
+                    </button>
+                </div>
+            </div>
+
+            <div id="regular-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 2: PROGRAM NITIP UNGGULAN (VIP)
+        ========================================================== -->
+        <section id="unggulan" class="scroll-mt-24">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-electric/15 border border-brand-electric/30 text-brand-electric text-xs font-extrabold uppercase tracking-wider mb-3">
+                        <i data-lucide="crown" class="w-3.5 h-3.5"></i>
+                        <span>Program Nitip Unggulan • VIP Skill</span>
+                    </div>
+                    <h2 class="font-display font-black text-2xl sm:text-4xl text-white">
+                        Solusi Digital, Teknis & <span class="text-brand-electric">Akuntansi Bisnis</span>
+                    </h2>
+                </div>
+                <p class="text-sm text-slate-400 max-w-md">
+                    Klik tombol pada kartu VIP untuk langsung mengatur estimasi & mengirim draft negosiasi ke Live Chat FER!
+                </p>
+            </div>
+
+            <div id="vip-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 3: CARA KERJA (4 INTERACTIVE STEPS)
+        ========================================================== -->
+        <section id="cara-kerja" class="scroll-mt-24">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-cyan/15 border border-brand-cyan/30 text-brand-cyan text-xs font-extrabold uppercase tracking-wider mb-3">
+                    ⚡ Cara Kerja NITIP FER
+                </span>
+                <h2 class="font-display font-black text-2xl sm:text-4xl text-white mb-2">
+                    4 Langkah Praktis Sampai Beres!
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-400">
+                    Klik kartu langkah di bawah untuk langsung lompat ke fitur terkait.
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <button type="button" onclick="openChatWithGreeting()" class="text-left bg-slate-900/90 hover:bg-slate-800 border border-slate-800 hover:border-brand-orange rounded-2xl p-6 transition group active:scale-98">
+                    <div class="w-11 h-11 rounded-xl bg-brand-orange/20 text-brand-orange font-display font-black text-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">1</div>
+                    <h3 class="font-display font-extrabold text-lg text-white mb-1.5">💬 Chat FER</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed mb-3">Sapa FER di Live Chat atau WhatsApp, gak perlu sungkan!</p>
+                    <span class="text-xs font-bold text-brand-orange flex items-center gap-1">Buka Live Chat <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+                </button>
+
+                <button type="button" onclick="focusOrderForm()" class="text-left bg-slate-900/90 hover:bg-slate-800 border border-slate-800 hover:border-amber-400 rounded-2xl p-6 transition group active:scale-98">
+                    <div class="w-11 h-11 rounded-xl bg-amber-500/20 text-amber-400 font-display font-black text-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">2</div>
+                    <h3 class="font-display font-extrabold text-lg text-white mb-1.5">📝 Bilang Mau Nitip</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed mb-3">Tulis detail barang, tugas, lokasi jemput, atau spek project.</p>
+                    <span class="text-xs font-bold text-amber-400 flex items-center gap-1">Isi Form Order <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+                </button>
+
+                <button type="button" onclick="jumpToSection('kalkulator')" class="text-left bg-slate-900/90 hover:bg-slate-800 border border-slate-800 hover:border-brand-electric rounded-2xl p-6 transition group active:scale-98">
+                    <div class="w-11 h-11 rounded-xl bg-brand-electric/20 text-brand-electric font-display font-black text-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">3</div>
+                    <h3 class="font-display font-extrabold text-lg text-white mb-1.5">🤝 Sepakati Harga</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed mb-3">Hitung estimasi & ajukan nego harga sampai sama-sama deal.</p>
+                    <span class="text-xs font-bold text-brand-electric flex items-center gap-1">Hitung & Nego <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+                </button>
+
+                <button type="button" onclick="jumpToSection('lacak-order')" class="text-left bg-slate-900/90 hover:bg-slate-800 border border-slate-800 hover:border-emerald-400 rounded-2xl p-6 transition group active:scale-98">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-500/20 text-emerald-400 font-display font-black text-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">4</div>
+                    <h3 class="font-display font-extrabold text-lg text-white mb-1.5">🎉 Tunggu Selesai!</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed mb-3">Pantau progres real-time di Tracker sampai pesanan di tangan lo.</p>
+                    <span class="text-xs font-bold text-emerald-400 flex items-center gap-1">Cek Tracker <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+                </button>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 4: KALKULATOR ESTIMASI BIAYA & NEGO OTOMATIS
+        ========================================================== -->
+        <section id="kalkulator" class="scroll-mt-24">
+            <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-9 shadow-2xl">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-800 mb-8">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-cyan/15 border border-brand-cyan/30 text-brand-cyan text-xs font-extrabold uppercase tracking-wider mb-2">
+                            🧮 Kalkulator Estimasi & Nego Otomatis
+                        </span>
+                        <h2 class="font-display font-black text-2xl sm:text-3xl text-white">
+                            Cek Biaya Jasa & <span class="text-brand-electric">Ajukan Nego Harga</span>
+                        </h2>
+                    </div>
+                    <button type="button" onclick="resetCalculator()" class="self-start md:self-auto px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300 flex items-center gap-1.5 transition">
+                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                        <span>Reset Hitungan</span>
+                    </button>
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-8">
+                    <!-- Calculator Controls -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <!-- Service Dropdown -->
+                        <div>
+                            <label for="calc-service" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">1. Pilih Layanan Nitip</label>
+                            <select id="calc-service" onchange="onCalcServiceChange()" class="w-full px-4 py-3.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-brand-orange text-sm font-semibold text-white outline-none">
+                                <!-- Populated via JS -->
+                            </select>
+                        </div>
+
+                        <!-- Urgency Selector -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">2. Kecepatan / Urgensi Pengerjaan</label>
+                            <div class="grid grid-cols-3 gap-3">
+                                <button type="button" onclick="setCalcUrgency('santai', this)" class="urgency-btn p-3 rounded-xl bg-slate-950 border border-slate-800 text-center transition">
+                                    <div class="text-lg">🐢</div>
+                                    <div class="text-xs font-extrabold text-white">Santai</div>
+                                    <div class="text-[11px] text-emerald-400 font-bold">Diskon -10%</div>
+                                </button>
+                                <button type="button" onclick="setCalcUrgency('normal', this)" class="urgency-btn active p-3 rounded-xl bg-brand-orange/15 border-2 border-brand-orange text-center transition">
+                                    <div class="text-lg">⚡</div>
+                                    <div class="text-xs font-extrabold text-white">Normal</div>
+                                    <div class="text-[11px] text-slate-300 font-bold">Tarif Standar</div>
+                                </button>
+                                <button type="button" onclick="setCalcUrgency('kilat', this)" class="urgency-btn p-3 rounded-xl bg-slate-950 border border-slate-800 text-center transition">
+                                    <div class="text-lg">🚀</div>
+                                    <div class="text-xs font-extrabold text-white">Kilat / Express</div>
+                                    <div class="text-[11px] text-brand-electric font-bold">Prioritas +30%</div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Distance / Complexity Slider -->
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <label for="calc-slider" id="calc-slider-label" class="text-xs font-bold uppercase tracking-wider text-slate-400">
+                                    3. Jarak Tempuh / Tingkat Kesulitan
+                                </label>
+                                <span id="calc-slider-badge" class="px-3 py-1 rounded-lg bg-brand-orange/20 text-brand-orange text-xs font-black">
+                                    3 km / Level 3
+                                </span>
+                            </div>
+                            <input type="range" id="calc-slider" min="1" max="20" value="3" oninput="recalculatePrice()" class="w-full">
+                            <div class="flex justify-between text-[11px] text-slate-500 mt-1">
+                                <span>Dekat / Mudah (1)</span>
+                                <span>Menengah (10)</span>
+                                <span>Jauh / Kompleks (20)</span>
+                            </div>
+                        </div>
+
+                        <!-- Promo Code & Mahasiswa Toggle -->
+                        <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-slate-300">🎟️ Punya Kode Promo / Kartu Pelajar?</span>
+                                <span id="promo-status-badge" class="text-[11px] font-bold text-slate-500">Belum ada promo</span>
+                            </div>
+                            <div class="flex gap-2">
+                                <input type="text" id="promo-input" placeholder="Ketik kode promo..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs font-bold uppercase text-white outline-none focus:border-brand-electric">
+                                <button type="button" onclick="applyPromoCode()" class="px-4 py-2.5 rounded-xl bg-brand-electric hover:bg-yellow-300 text-slate-950 font-display font-extrabold text-xs transition active:scale-95">
+                                    Pakai
+                                </button>
+                            </div>
+                            <!-- Clickable Promo Chips -->
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <span class="text-[11px] text-slate-400">Klik kode:</span>
+                                <button type="button" onclick="quickPromo('GASFER')" class="text-[11px] px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-brand-orange font-bold border border-slate-700">GASFER (-Rp 3rb)</button>
+                                <button type="button" onclick="quickPromo('MAHASISWA')" class="text-[11px] px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-emerald-400 font-bold border border-slate-700">MAHASISWA (-15%)</button>
+                                <button type="button" onclick="quickPromo('HEMAT')" class="text-[11px] px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-brand-cyan font-bold border border-slate-700">HEMAT (-10%)</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Result & Interactive Nego Box -->
+                    <div class="lg:col-span-5 flex flex-col justify-between bg-slate-950 border border-slate-800 rounded-2xl p-6 space-y-5">
+                        <div>
+                            <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Estimasi Biaya Jasa FER</div>
+                            <div class="flex items-baseline gap-2">
+                                <div id="calc-final-price" class="font-display font-black text-3xl sm:text-4xl text-white">Rp 15.000</div>
+                                <div id="calc-original-price" class="text-xs text-slate-500 line-through hidden">Rp 18.000</div>
+                            </div>
+                            <p id="calc-breakdown-text" class="text-xs text-slate-400 mt-1">
+                                Tarif dasar + jarak/kompleksitas standar. Belum termasuk harga barang jika nitip beli.
+                            </p>
+                        </div>
+
+                        <!-- Interactive Nego Engine -->
+                        <div class="p-4 rounded-2xl bg-slate-900 border border-amber-500/30 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-extrabold text-amber-300">🤝 Ajukan Nego Harga Lo</span>
+                                <span class="text-[10px] text-slate-400">Respon AI FER Instan</span>
+                            </div>
+                            <div class="flex gap-2">
+                                <input type="number" id="nego-offer-input" min="5000" step="1000" placeholder="Misal: 12000" class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm font-bold text-white outline-none focus:border-amber-400">
+                                <button type="button" onclick="submitNegoOffer()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-display font-extrabold text-xs transition active:scale-95">
+                                    Ajukan Nego
+                                </button>
+                            </div>
+                            <div id="nego-feedback-box" class="hidden text-xs p-3 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 leading-relaxed"></div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="space-y-2.5 pt-2">
+                            <button type="button" onclick="transferCalcToOrderForm()" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-brand-orange to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-display font-extrabold text-sm shadow-lg shadow-brand-orange/25 flex items-center justify-center gap-2 active:scale-95 transition">
+                                <span>Kirim ke Form Order</span>
+                                <i data-lucide="arrow-down-circle" class="w-4 h-4"></i>
+                            </button>
+                            <button type="button" onclick="sendCalcToWhatsApp()" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 active:scale-95 transition">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                <span>Langsung Deal via WhatsApp</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 5: FORM ORDER + LIVE CHAT NEGOSIASI (SPLIT VIEW)
+        ========================================================== -->
+        <section id="form-order" class="scroll-mt-24 grid lg:grid-cols-12 gap-8 items-start">
+
+            <!-- LEFT (7 COLS): FORM ORDER LENGKAP -->
+            <div class="lg:col-span-7 bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl">
+                <div class="mb-6">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-orange/15 border border-brand-orange/30 text-brand-orange text-xs font-extrabold uppercase tracking-wider mb-2">
+                        📝 Form Order & Integrasi WhatsApp
+                    </span>
+                    <h2 class="font-display font-black text-2xl sm:text-3xl text-white">
+                        Buat Pesanan Nitip Sekarang
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                        Data pesanan tersimpan otomatis di riwayat browser & langsung masuk ke Live Order Tracker.
+                    </p>
+                </div>
+
+                <!-- Order Confirmation Banner (Shown on Submit) -->
+                <div id="order-success-banner" class="hidden mb-6 p-4 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-200 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="font-display font-extrabold text-sm text-emerald-300">🎉 ORDER BERHASIL DIBUAT!</span>
+                        <span id="created-order-id" class="px-2.5 py-0.5 rounded-md bg-emerald-500 text-slate-950 font-black text-xs">FER-0000</span>
+                    </div>
+                    <p class="text-xs text-slate-300">Titipan lo udah masuk ke <strong>Live Order Tracker</strong> di bawah. Klik tombol WhatsApp kalau mau langsung kirim notifikasi ke HP FER!</p>
+                </div>
+
+                <form id="main-order-form" onsubmit="submitOrderForm(event)" class="space-y-4">
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="order-name" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Nama Pemesan *</label>
+                            <input type="text" id="order-name" required placeholder="Contoh: Bro Dimas / Kak Rina" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 focus:border-brand-orange text-sm text-white outline-none">
+                        </div>
+                        <div>
+                            <label for="order-service" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Layanan yang Dipilih *</label>
+                            <select id="order-service" onchange="syncOrderServicePrice()" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 focus:border-brand-orange text-sm text-white outline-none">
+                                <!-- Populated via JS -->
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="order-detail" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Detail Titipan / Request Lengkap *</label>
+                        <textarea id="order-detail" required rows="3" placeholder="Tulis lengkap pesanan lo (menu makanan, alamat toko, instruksi tugas, spek website/desain, dll)..." class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 focus:border-brand-orange text-sm text-white outline-none"></textarea>
+                    </div>
+
+                    <!-- Location with Geolocation GPS Button -->
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label for="order-location" class="text-xs font-bold uppercase tracking-wider text-slate-400">Lokasi / Alamat Antar-Jemput *</label>
+                            <button type="button" id="gps-btn" onclick="detectUserGPS()" class="inline-flex items-center gap-1 text-xs font-bold text-brand-cyan hover:text-cyan-300 transition">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                                <span>📍 Gunakan Lokasi GPS Saya</span>
+                            </button>
+                        </div>
+                        <input type="text" id="order-location" required placeholder="Contoh: Jl. Merdeka No. 12 / Kirim Online via WA" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 focus:border-brand-orange text-sm text-white outline-none">
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="order-payment" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Metode Pembayaran</label>
+                            <select id="order-payment" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 focus:border-brand-orange text-sm text-white outline-none">
+                                <option value="Cash / COD (Bayar Pas Beres)">💵 Cash / COD (Bayar Pas Beres)</option>
+                                <option value="QRIS (Scan Semua E-Wallet/Bank)">📱 QRIS (Dana/OVO/GoPay/M-Banking)</option>
+                                <option value="Transfer Bank">🏦 Transfer Bank (BCA/BRI/Mandiri)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="order-deal-price" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Harga Jasa Deal (Rp)</label>
+                            <input type="number" id="order-deal-price" required min="5000" step="1000" value="15000" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 focus:border-brand-electric text-sm font-extrabold text-brand-electric outline-none">
+                        </div>
+                    </div>
+
+                    <!-- 3 Action Buttons: Create & Track, WhatsApp, Copy Text -->
+                    <div class="pt-3 space-y-3">
+                        <button type="submit" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-brand-orange to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-display font-extrabold text-sm sm:text-base shadow-xl shadow-brand-orange/30 flex items-center justify-center gap-2 active:scale-98 transition">
+                            <i data-lucide="rocket" class="w-5 h-5"></i>
+                            <span>Buat Order & Lacak Sekarang</span>
+                        </button>
+
+                        <div class="grid sm:grid-cols-2 gap-3">
+                            <button type="button" onclick="sendOrderToWhatsApp()" class="py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-display font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 active:scale-98 transition">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                <span>Kirim via WhatsApp 📲</span>
+                            </button>
+                            <button type="button" onclick="copyOrderText()" class="py-3.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 active:scale-98 transition">
+                                <i data-lucide="copy" class="w-4 h-4 text-brand-cyan"></i>
+                                <span>Salin Teks Order</span>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- RIGHT (5 COLS): SIMULASI LIVE CHAT & NEGOSIASI FER -->
+            <div id="live-chat" class="scroll-mt-24 lg:col-span-5 bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl flex flex-col h-[600px]">
+                <!-- Chat Header -->
+                <div class="p-4 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="relative">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-brand-orange to-brand-electric flex items-center justify-center text-slate-950 font-display font-black text-sm">
+                                FER
+                            </div>
+                            <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-500 border-2 border-slate-950"></span>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-extrabold text-sm sm:text-base text-white">FER (Admin & Eksekutor)</h3>
+                            <p class="text-[11px] text-emerald-400 font-semibold">Online • Siap Nego & Eksekusi</p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="resetChat()" title="Reset Percakapan" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300 flex items-center gap-1 transition">
+                        <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                        <span>Reset Chat</span>
+                    </button>
+                </div>
+
+                <!-- Chat Messages Area -->
+                <div id="chat-feed" class="flex-1 overflow-y-auto p-4 space-y-3 bg-[#0B101D]">
+                    <!-- Messages injected via JS -->
+                </div>
+
+                <!-- Quick Reply Chips -->
+                <div class="px-3 py-2.5 bg-slate-950/90 border-t border-slate-800 flex gap-1.5 overflow-x-auto no-scrollbar">
+                    <button type="button" onclick="sendQuickChatMsg('Mau nitip makan dong Fer')" class="shrink-0 text-[11px] font-bold px-3 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">🍔 Mau nitip makan dong</button>
+                    <button type="button" onclick="sendQuickChatMsg('Bisa bikin website berapa?')" class="shrink-0 text-[11px] font-bold px-3 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-brand-electric border border-slate-700">💻 Bikin website berapa?</button>
+                    <button type="button" onclick="sendQuickChatMsg('Nego harga tugas sekolah dong')" class="shrink-0 text-[11px] font-bold px-3 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700">📚 Nego tugas sekolah</button>
+                    <button type="button" onclick="sendQuickChatMsg('Bisa pembukuan akuntansi?')" class="shrink-0 text-[11px] font-bold px-3 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-brand-cyan border border-slate-700">📊 Pembukuan akuntansi?</button>
+                    <button type="button" onclick="sendQuickChatMsg('Lagi sibuk gak Fer?')" class="shrink-0 text-[11px] font-bold px-3 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-emerald-400 border border-slate-700">⚡ Lagi sibuk gak Fer?</button>
+                </div>
+
+                <!-- Chat Input Form -->
+                <form onsubmit="handleChatSubmit(event)" class="p-3 bg-slate-950 border-t border-slate-800 flex items-center gap-2">
+                    <input type="text" id="chat-text-input" placeholder="Ketik pesan atau tawar harga ke FER..." class="flex-1 px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 focus:border-brand-orange text-sm text-white outline-none">
+                    <button type="submit" aria-label="Kirim Pesan" class="p-3 rounded-xl bg-brand-orange hover:bg-orange-600 text-white shadow-lg shadow-brand-orange/25 active:scale-95 transition">
+                        <i data-lucide="send" class="w-5 h-5"></i>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 6: LIVE ORDER TRACKER & RIWAYAT TITIPAN
+        ========================================================== -->
+        <section id="lacak-order" class="scroll-mt-24">
+            <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-9 shadow-2xl">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-800 mb-6">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-extrabold uppercase tracking-wider mb-2">
+                            📦 Live Order Tracker & Riwayat Titipan
+                        </span>
+                        <h2 class="font-display font-black text-2xl sm:text-3xl text-white">
+                            Pantau Progres Titipan Lo Real-Time
+                        </h2>
+                    </div>
+
+                    <!-- Search Order ID & Clear History -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div class="relative flex-1 sm:w-56">
+                            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="tracker-search-input" oninput="renderOrders()" placeholder="Cari ID (misal: FER-)" class="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 focus:border-emerald-400 text-xs font-bold text-white outline-none">
+                        </div>
+                        <button type="button" onclick="clearOrderHistory()" class="px-3.5 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-xs font-bold transition">
+                            Hapus Riwayat
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Orders List Container -->
+                <div id="orders-container" class="space-y-4">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER & SHARE SECTION -->
+    <footer class="bg-slate-950 border-t border-slate-800/90 pt-12 pb-28 md:pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-r from-brand-orange/20 via-amber-500/10 to-brand-cyan/15 border border-brand-orange/30 rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 mb-10">
+                <div class="text-center md:text-left">
+                    <h3 class="font-display font-black text-xl sm:text-2xl text-white mb-1">
+                        ❤️ "Lo nitip, gua usahain. Lo butuh, gua bantuin!"
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-300">
+                        Jangan sungkan buat nitip, selama masih bisa gua kerjain, <span class="font-black text-brand-electric">GASSS!</span>
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                    <button type="button" onclick="shareApp()" class="px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white font-display font-extrabold text-xs sm:text-sm flex items-center gap-2 active:scale-95 transition">
+                        <i data-lucide="share-2" class="w-4 h-4 text-brand-cyan"></i>
+                        <span>Bagikan Link Nitip FER</span>
+                    </button>
+                    <button type="button" onclick="focusOrderForm()" class="px-5 py-3 rounded-xl bg-brand-orange hover:bg-orange-600 text-white font-display font-extrabold text-xs sm:text-sm shadow-lg shadow-brand-orange/25 active:scale-95 transition">
+                        Gas Nitip Sekarang 🔥
+                    </button>
+                </div>
+            </div>
+
+            <!-- Footer Quick Links -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+                <button type="button" onclick="scrollToTop()" class="font-display font-black text-base text-white hover:text-brand-orange transition">
+                    🔥 PROGRAM NITIP FER
+                </button>
+                <div class="flex flex-wrap justify-center gap-5 font-semibold">
+                    <a href="#layanan" class="hover:text-white transition">Layanan Reguler</a>
+                    <a href="#unggulan" class="hover:text-white transition">Program VIP</a>
+                    <a href="#kalkulator" class="hover:text-white transition">Kalkulator Harga</a>
+                    <a href="#live-chat" class="hover:text-white transition">Live Chat</a>
+                    <a href="#lacak-order" class="hover:text-white transition">Lacak Order</a>
+                </div>
+                <div>&copy; 2026 NITIP FER • Semua Bisa Nitip ke Gua!</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MOBILE BOTTOM NAVIGATION BAR (THUMB-FRIENDLY) -->
+    <nav class="md:hidden fixed bottom-0 inset-x-0 z-50 glass-panel border-t border-slate-800 px-2 py-2 grid grid-cols-5 gap-1">
+        <button type="button" onclick="jumpToSection('layanan')" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-300 hover:text-brand-orange active:bg-slate-800 transition">
+            <i data-lucide="layout-grid" class="w-4 h-4 mb-0.5 text-brand-orange"></i>
+            <span class="text-[10px] font-bold">Layanan</span>
+        </button>
+        <button type="button" onclick="jumpToSection('unggulan')" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-300 hover:text-brand-electric active:bg-slate-800 transition">
+            <i data-lucide="crown" class="w-4 h-4 mb-0.5 text-brand-electric"></i>
+            <span class="text-[10px] font-bold">VIP</span>
+        </button>
+        <button type="button" onclick="focusOrderForm()" class="flex flex-col items-center justify-center py-1.5 rounded-xl bg-gradient-to-r from-brand-orange to-amber-500 text-white shadow-lg shadow-brand-orange/30 active:scale-95 transition">
+            <i data-lucide="zap" class="w-4 h-4 mb-0.5 fill-current"></i>
+            <span class="text-[10px] font-black">Nitip!</span>
+        </button>
+        <button type="button" onclick="jumpToSection('live-chat')" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-300 hover:text-brand-cyan active:bg-slate-800 transition">
+            <i data-lucide="message-circle" class="w-4 h-4 mb-0.5 text-brand-cyan"></i>
+            <span class="text-[10px] font-bold">Chat</span>
+        </button>
+        <button type="button" onclick="jumpToSection('lacak-order')" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-300 hover:text-emerald-400 active:bg-slate-800 transition">
+            <i data-lucide="radar" class="w-4 h-4 mb-0.5 text-emerald-400"></i>
+            <span class="text-[10px] font-bold">Lacak</span>
+        </button>
+    </nav>
+
+    <!-- =========================================================
+         JAVASCRIPT ENGINE (100% FUNCTIONAL, ZERO DEAD BUTTONS)
+    ========================================================== -->
+    <script>
+        // ----------------------------------------------------------
+        // 1. WEB AUDIO SYNTHESIZER (SUBTLE FEEDBACK CHIMES)
+        // ----------------------------------------------------------
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function playSound(type = 'click') {
+            if (!soundEnabled) return;
+            try {
+                if (!audioCtx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AudioContext();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                const now = audioCtx.currentTime;
+                if (type === 'success') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, now); // C5
+                    osc.frequency.setValueAtTime(659.25, now + 0.08); // E5
+                    osc.frequency.setValueAtTime(783.99, now + 0.16); // G5
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+                    osc.start(now);
+                    osc.stop(now + 0.32);
+                } else if (type === 'chat') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(600, now);
+                    osc.frequency.exponentialRampToValueAtTime(880, now + 0.09);
+                    gain.gain.setValueAtTime(0.05, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+                    osc.start(now);
+                    osc.stop(now + 0.12);
+                } else {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(420, now);
+                    gain.gain.setValueAtTime(0.04, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+                    osc.start(now);
+                    osc.stop(now + 0.06);
+                }
+            } catch (e) {
+                // Ignore audio restriction errors gracefully
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('sound-icon');
+            icon.setAttribute('data-lucide', soundEnabled ? 'volume-2' : 'volume-x');
+            lucide.createIcons();
+            if (soundEnabled) playSound('success');
+            showToast(soundEnabled ? 'Efek suara diaktifkan 🔊' : 'Efek suara dimatikan 🔇');
+        }
+
+        // ----------------------------------------------------------
+        // 2. SERVICE CATALOG DATA (8 REGULER + 4 VIP)
+        // ----------------------------------------------------------
+        const SERVICES_DATA = [
+            // REGULER (8 ITEMS)
+            {
+                id: 'food',
+                type: 'reguler',
+                group: 'belanja',
+                icon: '🍔',
+                title: 'Nitip Beli Makanan / Minuman',
+                desc: 'Laper tapi mager keluar? Nitip beliin makanan, jajanan, atau kopi favorit lo.',
+                basePrice: 12000,
+                unitLabel: 'jarak',
+                priceTag: 'Jasa mulai Rp 12rb'
+            },
+            {
+                id: 'goods',
+                type: 'reguler',
+                group: 'belanja',
+                icon: '🛍️',
+                title: 'Nitip Barang / Kebutuhan',
+                desc: 'Belanja minimarket, apotek, alat tulis, atau kebutuhan mendadak lainnya.',
+                basePrice: 15000,
+                unitLabel: 'jarak',
+                priceTag: 'Jasa mulai Rp 15rb'
+            },
+            {
+                id: 'homework',
+                type: 'reguler',
+                group: 'tugas',
+                icon: '📚',
+                title: 'Nitip Bantuan Tugas Sekolah',
+                desc: 'Bantu kerjain rangkuman, makalah, soal latihan, hingga slide presentasi sekolah/kuliah.',
+                basePrice: 25000,
+                unitLabel: 'kompleksitas',
+                priceTag: 'Mulai Rp 25rb (Nego)'
+            },
+            {
+                id: 'courier',
+                type: 'reguler',
+                group: 'kurir',
+                icon: '🛵',
+                title: 'Nitip Ambil & Anterin',
+                desc: 'Ambil barang ketinggalan, anter paket kilat, atau kirim dokumen penting dalam kota.',
+                basePrice: 15000,
+                unitLabel: 'jarak',
+                priceTag: 'Jasa mulai Rp 15rb'
+            },
+            {
+                id: 'school-pickup',
+                type: 'reguler',
+                group: 'kurir',
+                icon: '🎒',
+                title: 'Nitip Jemput Anak Sekolah',
+                desc: 'Antar-jemput anak sekolah dengan aman, ramah, tepat waktu, & kabar posisi real-time.',
+                basePrice: 25000,
+                unitLabel: 'jarak',
+                priceTag: 'Mulai Rp 25rb / Trip'
+            },
+            {
+                id: 'document',
+                type: 'reguler',
+                group: 'tugas',
+                icon: '📄',
+                title: 'Nitip Buatin Dokumen Apapun',
+                desc: 'Ketik Word, olah data Excel, edit PDF, surat lamaran kerja, CV, hingga proposal.',
+                basePrice: 20000,
+                unitLabel: 'kompleksitas',
+                priceTag: 'Mulai Rp 20rb'
+            },
+            {
+                id: 'market',
+                type: 'reguler',
+                group: 'belanja',
+                icon: '🥬',
+                title: 'Nitip Belanja di Pasar',
+                desc: 'Belanja sayur segar, lauk pauk, dan bumbu dapur pagi hari tanpa perlu repot ke pasar.',
+                basePrice: 20000,
+                unitLabel: 'jarak',
+                priceTag: 'Jasa mulai Rp 20rb'
+            },
+            {
+                id: 'general-help',
+                type: 'reguler',
+                group: 'kurir',
+                icon: '🔥',
+                title: 'Minta Tolong Urusan Kecil / Besar',
+                desc: 'Antre tiket, bantu pindahan ringan, survei lokasi, atau bantuan apapun. Bilang aja!',
+                basePrice: 20000,
+                unitLabel: 'kompleksitas',
+                priceTag: 'Harga Fleksibel / Nego'
+            },
+
+            // UNGGULAN VIP (4 ITEMS)
+            {
+                id: 'vip-web',
+                type: 'vip',
+                group: 'vip',
+                icon: '💻',
+                title: 'Nitip Bikin Website',
+                desc: 'Landing page bisnis, web app interaktif, portofolio, hingga tugas pemrograman web.',
+                basePrice: 150000,
+                unitLabel: 'kompleksitas',
+                priceTag: 'Mulai Rp 150rb (Nego)',
+                badge: 'VIP • BEST SELLER'
+            },
+            {
+                id: 'vip-phone',
+                type: 'vip',
+                group: 'vip',
+                icon: '📱',
+                title: 'Nitip Benerin HP',
+                desc: 'Servis ringan, software/reset, backup data, konsultasi kerusakan, hingga cari sparepart.',
+                basePrice: 50000,
+                unitLabel: 'kompleksitas',
+                priceTag: 'Mulai Rp 50rb (Cek Dulu)',
+                badge: 'PRO TECH'
+            },
+            {
+                id: 'vip-design',
+                type: 'vip',
+                group: 'vip',
+                icon: '🎨',
+                title: 'Nitip Bikin Desain',
+                desc: 'Poster promosi, feed Instagram, logo brand, banner acara, hingga presentasi estetik.',
+                basePrice: 35000,
+                unitLabel: 'kompleksitas',
+                priceTag: 'Mulai Rp 35rb / Desain',
+                badge: 'KREATIF VIP'
+            },
+            {
+                id: 'vip-accounting',
+                type: 'vip',
+                group: 'vip',
+                icon: '📊',
+                title: 'Nitip Pembukuan Akuntansi Sederhana',
+                desc: 'Jurnal umum, laporan laba rugi, neraca UMKM, & pencatatan kas rapi via Excel/Spreadsheet.',
+                basePrice: 75000,
+                unitLabel: 'kompleksitas',
+                priceTag: 'Mulai Rp 75rb / Laporan',
+                badge: 'BISNIS PRO'
+            }
+        ];
+
+        // ----------------------------------------------------------
+        // 3. STATE MANAGEMENT (CALCULATOR, CHAT, ORDERS)
+        // ----------------------------------------------------------
+        let calcState = {
+            serviceId: 'food',
+            urgency: 'normal',
+            sliderVal: 3,
+            promoCode: '',
+            agreedNegoPrice: null
+        };
+
+        let chatMessages = [];
+
+        const DEFAULT_SAMPLE_ORDER = {
+            id: 'FER-8492',
+            name: 'Rizky (Contoh Order)',
+            serviceId: 'food',
+            serviceTitle: '🍔 Nitip Beli Makanan / Minuman',
+            detail: 'Nasi Padang Rendang 2 bungkus + Es Teh Manis 2',
+            location: 'Jl. Sudirman Kav. 10, Jakarta',
+            payment: 'QRIS (Scan Semua E-Wallet/Bank)',
+            price: 15000,
+            stage: 2, // 1..4
+            createdAt: 'Hari ini, 14:20'
+        };
+
+        let savedOrders = [];
+
+        // ----------------------------------------------------------
+        // 4. INITIALIZATION ON DOM LOAD
+        // ----------------------------------------------------------
+        document.addEventListener('DOMContentLoaded', () => {
+            loadOrdersFromStorage();
+            renderRegularGrid('all');
+            renderVipGrid();
+            populateAllServiceDropdowns();
+            recalculatePrice();
+            initChat();
+            renderOrders();
+            lucide.createIcons();
+        });
+
+        function formatIDR(num) {
+            return 'Rp ' + Math.round(Number(num || 0)).toLocaleString('id-ID');
+        }
+
+        function showToast(msg, variant = 'info') {
+            const container = document.getElementById('toast-container');
+            const el = document.createElement('div');
+            const borderClass = variant === 'success' ? 'border-emerald-500/60' : variant === 'warning' ? 'border-amber-400/60' : 'border-brand-orange/60';
+            el.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl bg-slate-900/95 backdrop-blur-md border ${borderClass} text-white shadow-2xl transition-all duration-300`;
+            el.innerHTML = `<span class="text-base">${variant === 'success' ? '✅' : variant === 'warning' ? '⚡' : '🔥'}</span><span class="text-xs sm:text-sm font-bold leading-snug">${msg}</span>`;
+            container.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(-8px)';
+                setTimeout(() => el.remove(), 300);
+            }, 3200);
+        }
+
+        // ----------------------------------------------------------
+        // 5. NAVIGATION & HERO HELPERS
+        // ----------------------------------------------------------
+        function scrollToTop() {
+            playSound('click');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function jumpToSection(id) {
+            playSound('click');
+            const target = document.getElementById(id);
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function focusOrderForm() {
+            playSound('click');
+            const formSec = document.getElementById('form-order');
+            formSec.scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => {
+                document.getElementById('order-name').focus();
+            }, 450);
+        }
+
+        function toggleMobileDrawer() {
+            playSound('click');
+            const drawer = document.getElementById('mobile-drawer');
+            drawer.classList.toggle('hidden');
+        }
+
+        function mobileNavGo(sectionId) {
+            toggleMobileDrawer();
+            setTimeout(() => jumpToSection(sectionId), 150);
+        }
+
+        function showAvailabilityInfo() {
+            playSound('success');
+            showToast('🟢 FER ONLINE! Jam Operasional: 07.00 - 23.30 WIB. Respon rata-rata < 2 menit. GASSS!', 'success');
+        }
+
+        function openChatWithGreeting() {
+            playSound('chat');
+            jumpToSection('live-chat');
+            setTimeout(() => {
+                document.getElementById('chat-text-input').focus();
+                if (chatMessages.length <= 1) {
+                    pushFerMessage('Halo bro/sis! 👋 Gua FER siap bantu nih. Mau nitip beli sesuatu, urusan harian, atau bikin project digital? Tinggal bilang aja!');
+                }
+            }, 400);
+        }
+
+        function fillHeroQuick(serviceId, sampleText) {
+            playSound('click');
+            document.getElementById('hero-quick-text').value = sampleText;
+            calcState.serviceId = serviceId;
+        }
+
+        function processHeroQuick() {
+            const raw = document.getElementById('hero-quick-text').value.trim();
+            if (!raw) {
+                playSound('click');
+                showToast('Ketik dulu mau nitip apa di kotak Express Request ya!', 'warning');
+                document.getElementById('hero-quick-text').focus();
+                return;
+            }
+
+            // Smart keyword detection
+            const low = raw.toLowerCase();
+            let detected = calcState.serviceId || 'general-help';
+            if (low.includes('web') || low.includes('landing')) detected = 'vip-web';
+            else if (low.includes('hp') || low.includes('servis')) detected = 'vip-phone';
+            else if (low.includes('desain') || low.includes('logo') || low.includes('poster')) detected = 'vip-design';
+            else if (low.includes('akuntansi') || low.includes('pembukuan') || low.includes('laporan')) detected = 'vip-accounting';
+            else if (low.includes('makan') || low.includes('mie') || low.includes('kopi') || low.includes('minum')) detected = 'food';
+            else if (low.includes('pasar') || low.includes('sayur')) detected = 'market';
+            else if (low.includes('jemput') || low.includes('sekolah')) detected = 'school-pickup';
+            else if (low.includes('tugas') || low.includes('makalah')) detected = 'homework';
+            else if (low.includes('dokumen') || low.includes('word') || low.includes('excel') || low.includes('cv')) detected = 'document';
+            else if (low.includes('ambil') || low.includes('anter') || low.includes('paket')) detected = 'courier';
+
+            selectServiceEverywhere(detected, raw, false);
+            playSound('success');
+            showToast('Request lo otomatis masuk ke Kalkulator & Form Order!', 'success');
+            jumpToSection('kalkulator');
+        }
+
+        // ----------------------------------------------------------
+        // 6. RENDER & FILTER REGULER + VIP CARDS
+        // ----------------------------------------------------------
+        function renderRegularGrid(filterGroup = 'all') {
+            const grid = document.getElementById('regular-grid');
+            grid.innerHTML = '';
+
+            const list = SERVICES_DATA.filter(s => s.type === 'reguler' && (filterGroup === 'all' || s.group === filterGroup));
+            list.forEach(srv => {
+                grid.innerHTML += `
+                    <div onclick="chooseRegularService('${srv.id}')" class="cursor-pointer group bg-slate-900/90 hover:bg-slate-800 border border-slate-800 hover:border-brand-orange rounded-2xl p-5 flex flex-col justify-between transition-all hover:-translate-y-1">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
+                                ${srv.icon}
+                            </div>
+                            <h3 class="font-display font-extrabold text-base text-white group-hover:text-brand-orange transition-colors mb-1.5">
+                                ${srv.title}
+                            </h3>
+                            <p class="text-xs text-slate-400 leading-relaxed mb-4">
+                                ${srv.desc}
+                            </p>
+                        </div>
+                        <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
+                            <span class="text-xs font-extrabold text-amber-400">${srv.priceTag}</span>
+                            <button type="button" onclick="event.stopPropagation(); chooseRegularService('${srv.id}')" class="px-3 py-1.5 rounded-lg bg-brand-orange/15 group-hover:bg-brand-orange text-brand-orange group-hover:text-white text-xs font-extrabold transition">
+                                Nitip Ini
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function filterRegularServices(group, btnEl) {
+            playSound('click');
+            document.querySelectorAll('.filter-pill').forEach(btn => {
+                btn.className = 'filter-pill px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition';
+            });
+            btnEl.className = 'filter-pill active px-4 py-2 rounded-xl text-xs font-extrabold bg-brand-orange text-white shadow-lg shadow-brand-orange/25 transition';
+            renderRegularGrid(group);
+        }
+
+        function chooseRegularService(serviceId) {
+            playSound('success');
+            selectServiceEverywhere(serviceId, '', true);
+        }
+
+        function renderVipGrid() {
+            const grid = document.getElementById('vip-grid');
+            grid.innerHTML = '';
+
+            SERVICES_DATA.filter(s => s.type === 'vip').forEach(srv => {
+                grid.innerHTML += `
+                    <div class="vip-border rounded-2xl shadow-lg hover:shadow-brand-electric/20 transition-all hover:-translate-y-1">
+                        <div class="h-full bg-slate-900 rounded-[14px] p-5 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-3">
+                                    <span class="text-3xl">${srv.icon}</span>
+                                    <span class="px-2.5 py-1 rounded-full bg-brand-electric/15 text-brand-electric text-[10px] font-black tracking-wider">
+                                        ${srv.badge}
+                                    </span>
+                                </div>
+                                <h3 class="font-display font-extrabold text-lg text-white mb-2">
+                                    ${srv.title}
+                                </h3>
+                                <p class="text-xs text-slate-400 leading-relaxed mb-4">
+                                    ${srv.desc}
+                                </p>
+                            </div>
+                            <div class="space-y-2.5 pt-3 border-t border-slate-800">
+                                <div class="text-xs font-extrabold text-emerald-400">${srv.priceTag}</div>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button type="button" onclick="consultVipService('${srv.id}')" class="py-2 px-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-brand-cyan text-[11px] font-extrabold border border-brand-cyan/30 transition active:scale-95">
+                                        Konsultasi & Nego
+                                    </button>
+                                    <button type="button" onclick="orderVipService('${srv.id}')" class="py-2 px-2.5 rounded-xl bg-gradient-to-r from-brand-orange to-amber-500 text-white text-[11px] font-extrabold shadow transition active:scale-95">
+                                        Pesan VIP
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function consultVipService(serviceId) {
+            playSound('chat');
+            const srv = SERVICES_DATA.find(s => s.id === serviceId);
+            selectServiceEverywhere(serviceId, '', false);
+
+            const draftMsg = `Halo FER! Gua tertarik sama layanan unggulan *${srv.title}* (${srv.priceTag}). Bisa konsultasi spek & nego harganya gak?`;
+            document.getElementById('chat-text-input').value = draftMsg;
+            pushUserMessage(draftMsg);
+            triggerFerAutoReply(draftMsg);
+
+            showToast(`Draft konsultasi "${srv.title}" terkirim ke Live Chat!`, 'success');
+            jumpToSection('live-chat');
+        }
+
+        function orderVipService(serviceId) {
+            playSound('success');
+            selectServiceEverywhere(serviceId, '', true);
+        }
+
+        function selectServiceEverywhere(serviceId, detailText = '', shouldScrollToForm = true) {
+            const srv = SERVICES_DATA.find(s => s.id === serviceId);
+            if (!srv) return;
+
+            calcState.serviceId = serviceId;
+            calcState.agreedNegoPrice = null;
+
+            document.getElementById('calc-service').value = serviceId;
+            document.getElementById('order-service').value = serviceId;
+            recalculatePrice();
+
+            if (detailText) {
+                document.getElementById('order-detail').value = detailText;
+            }
+
+            if (shouldScrollToForm) {
+                showToast(`Layanan "${srv.title}" dipilih! Lengkapi detail order lo.`, 'success');
+                jumpToSection('form-order');
+                setTimeout(() => document.getElementById('order-detail').focus(), 400);
+            }
+        }
+
+        // ----------------------------------------------------------
+        // 7. CALCULATOR & SMART NEGO ENGINE
+        // ----------------------------------------------------------
+        function populateAllServiceDropdowns() {
+            const calcSel = document.getElementById('calc-service');
+            const orderSel = document.getElementById('order-service');
+            calcSel.innerHTML = '';
+            orderSel.innerHTML = '';
+
+            SERVICES_DATA.forEach(srv => {
+                const label = `${srv.icon} ${srv.title} (${srv.priceTag})`;
+                calcSel.add(new Option(label, srv.id));
+                orderSel.add(new Option(label, srv.id));
+            });
+        }
+
+        function onCalcServiceChange() {
+            playSound('click');
+            calcState.serviceId = document.getElementById('calc-service').value;
+            calcState.agreedNegoPrice = null;
+            document.getElementById('nego-feedback-box').classList.add('hidden');
+            document.getElementById('order-service').value = calcState.serviceId;
+            recalculatePrice();
+        }
+
+        function setCalcUrgency(mode, btnEl) {
+            playSound('click');
+            calcState.urgency = mode;
+            calcState.agreedNegoPrice = null;
+            document.getElementById('nego-feedback-box').classList.add('hidden');
+
+            document.querySelectorAll('.urgency-btn').forEach(b => {
+                b.className = 'urgency-btn p-3 rounded-xl bg-slate-950 border border-slate-800 text-center transition';
+            });
+            btnEl.className = 'urgency-btn active p-3 rounded-xl bg-brand-orange/15 border-2 border-brand-orange text-center transition';
+            recalculatePrice();
+        }
+
+        function quickPromo(code) {
+            playSound('click');
+            document.getElementById('promo-input').value = code;
+            applyPromoCode();
+        }
+
+        function applyPromoCode() {
+            const rawCode = document.getElementById('promo-input').value.trim().toUpperCase();
+            const badge = document.getElementById('promo-status-badge');
+
+            if (['GASFER', 'MAHASISWA', 'HEMAT'].includes(rawCode)) {
+                calcState.promoCode = rawCode;
+                calcState.agreedNegoPrice = null;
+                playSound('success');
+                badge.textContent = `✅ Kode ${rawCode} aktif!`;
+                badge.className = 'text-[11px] font-extrabold text-emerald-400';
+                showToast(`Kode promo ${rawCode} berhasil dipasang!`, 'success');
+            } else {
+                calcState.promoCode = '';
+                playSound('click');
+                badge.textContent = '❌ Kode tidak valid';
+                badge.className = 'text-[11px] font-bold text-rose-400';
+                showToast('Kode promo gak ketemu. Coba klik GASFER, MAHASISWA, atau HEMAT!', 'warning');
+            }
+            recalculatePrice();
+        }
+
+        function recalculatePrice() {
+            const srv = SERVICES_DATA.find(s => s.id === calcState.serviceId) || SERVICES_DATA[0];
+            const sliderVal = Number(document.getElementById('calc-slider').value);
+            calcState.sliderVal = sliderVal;
+
+            // Update slider label dynamically
+            const sliderBadge = document.getElementById('calc-slider-badge');
+            if (srv.unitLabel === 'jarak') {
+                sliderBadge.textContent = `Jarak ~${sliderVal} km`;
+            } else {
+                sliderBadge.textContent = `Kompleksitas Level ${sliderVal}/20`;
+            }
+
+            // Calculate raw price
+            const stepIncrement = srv.type === 'vip' ? Math.round(srv.basePrice * 0.08) : 2000;
+            let rawTotal = srv.basePrice + Math.max(0, sliderVal - 1) * stepIncrement;
+
+            // Apply urgency multiplier
+            if (calcState.urgency === 'santai') rawTotal *= 0.9;
+            if (calcState.urgency === 'kilat') rawTotal *= 1.3;
+
+            rawTotal = Math.round(rawTotal / 1000) * 1000;
+            let discountedTotal = rawTotal;
+
+            // Apply promo
+            if (calcState.promoCode === 'GASFER') {
+                discountedTotal = Math.max(5000, rawTotal - 3000);
+            } else if (calcState.promoCode === 'MAHASISWA') {
+                discountedTotal = Math.max(5000, Math.round((rawTotal * 0.85) / 1000) * 1000);
+            } else if (calcState.promoCode === 'HEMAT') {
+                discountedTotal = Math.max(5000, Math.round((rawTotal * 0.9) / 1000) * 1000);
+            }
+
+            const finalDisplay = calcState.agreedNegoPrice !== null ? calcState.agreedNegoPrice : discountedTotal;
+
+            document.getElementById('calc-final-price').textContent = formatIDR(finalDisplay);
+            const origEl = document.getElementById('calc-original-price');
+            if (finalDisplay < rawTotal) {
+                origEl.textContent = formatIDR(rawTotal);
+                origEl.classList.remove('hidden');
+            } else {
+                origEl.classList.add('hidden');
+            }
+
+            document.getElementById('calc-breakdown-text').textContent =
+                `${srv.title} • Mode ${calcState.urgency.toUpperCase()} • ${sliderBadge.textContent}${calcState.agreedNegoPrice ? ' (Harga Nego Deal!)' : ''}`;
+
+            // Keep order form deal price synced
+            document.getElementById('order-deal-price').value = finalDisplay;
+            return finalDisplay;
+        }
+
+        function submitNegoOffer() {
+            const offer = Number(document.getElementById('nego-offer-input').value);
+            const currentEst = recalculatePrice();
+            const feedbackBox = document.getElementById('nego-feedback-box');
+
+            if (!offer || offer < 5000) {
+                playSound('click');
+                showToast('Masukkan nominal tawaran minimal Rp 5.000 ya!', 'warning');
+                return;
+            }
+
+            feedbackBox.classList.remove('hidden');
+            const minAcceptable = Math.round((currentEst * 0.72) / 1000) * 1000;
+
+            if (offer >= minAcceptable) {
+                calcState.agreedNegoPrice = offer;
+                recalculatePrice();
+                playSound('success');
+                feedbackBox.innerHTML = `<span class="text-emerald-400 font-extrabold">🤝 DEAL! GASSS!</span> Tawaran <strong>${formatIDR(offer)}</strong> disetujui FER! Harga otomatis diperbarui ke Form Order.`;
+                showToast(`Nego DEAL di angka ${formatIDR(offer)}!`, 'success');
+            } else {
+                const counterOffer = Math.round(((offer + currentEst) / 2) / 1000) * 1000;
+                calcState.agreedNegoPrice = counterOffer;
+                recalculatePrice();
+                playSound('chat');
+                feedbackBox.innerHTML = `<span class="text-amber-300 font-extrabold">💬 FER Counter-Offer:</span> Waduh kalau ${formatIDR(offer)} agak berat di ongkos/waktu bro. Gimana kalau tengah-tengah di <strong>${formatIDR(counterOffer)}</strong>? Udah gua pasangin harga tengahnya ya!`;
+                showToast(`FER kasih harga tengah: ${formatIDR(counterOffer)}`, 'info');
+            }
+        }
+
+        function resetCalculator() {
+            playSound('click');
+            calcState = {
+                serviceId: 'food',
+                urgency: 'normal',
+                sliderVal: 3,
+                promoCode: '',
+                agreedNegoPrice: null
+            };
+            document.getElementById('calc-service').value = 'food';
+            document.getElementById('calc-slider').value = 3;
+            document.getElementById('promo-input').value = '';
+            document.getElementById('nego-offer-input').value = '';
+            document.getElementById('nego-feedback-box').classList.add('hidden');
+            document.getElementById('promo-status-badge').textContent = 'Belum ada promo';
+            document.getElementById('promo-status-badge').className = 'text-[11px] font-bold text-slate-500';
+
+            document.querySelectorAll('.urgency-btn').forEach((b, idx) => {
+                b.className = idx === 1
+                    ? 'urgency-btn active p-3 rounded-xl bg-brand-orange/15 border-2 border-brand-orange text-center transition'
+                    : 'urgency-btn p-3 rounded-xl bg-slate-950 border border-slate-800 text-center transition';
+            });
+
+            recalculatePrice();
+            showToast('Kalkulator berhasil di-reset!');
+        }
+
+        function transferCalcToOrderForm() {
+            playSound('success');
+            const price = recalculatePrice();
+            document.getElementById('order-service').value = calcState.serviceId;
+            document.getElementById('order-deal-price').value = price;
+            showToast(`Estimasi ${formatIDR(price)} dipindahkan ke Form Order!`, 'success');
+            focusOrderForm();
+        }
+
+        function sendCalcToWhatsApp() {
+            playSound('success');
+            const srv = SERVICES_DATA.find(s => s.id === calcState.serviceId) || SERVICES_DATA[0];
+            const price = recalculatePrice();
+            const text = `🔥 *HALO FER! MAU DEAL ESTIMASI NITIP* 🔥\n\n` +
+                         `📌 *Layanan:* ${srv.icon} ${srv.title}\n` +
+                         `⚡ *Kecepatan:* ${calcState.urgency.toUpperCase()}\n` +
+                         `📏 *Parameter:* ${document.getElementById('calc-slider-badge').textContent}\n` +
+                         `💰 *Harga Deal/Estimasi:* *${formatIDR(price)}*\n\n` +
+                         `Bisa langsung diproses sekarang FER? GASSS! 🚀`;
+            openWhatsAppLink(text);
+        }
+
+        // ----------------------------------------------------------
+        // 8. ORDER FORM, GPS GEOLOCATION & WHATSAPP INTEGRATION
+        // ----------------------------------------------------------
+        function syncOrderServicePrice() {
+            playSound('click');
+            const id = document.getElementById('order-service').value;
+            const srv = SERVICES_DATA.find(s => s.id === id);
+            if (srv) {
+                document.getElementById('order-deal-price').value = srv.basePrice;
+                calcState.serviceId = id;
+                document.getElementById('calc-service').value = id;
+                recalculatePrice();
+            }
+        }
+
+        function detectUserGPS() {
+            playSound('click');
+            const btn = document.getElementById('gps-btn');
+            const input = document.getElementById('order-location');
+
+            if (!navigator.geolocation) {
+                showToast('Browser lo gak mendukung GPS otomatis. Ketik manual ya!', 'warning');
+                input.focus();
+                return;
+            }
+
+            btn.innerHTML = `<span>⏳ Mendeteksi titik GPS...</span>`;
+            navigator.geolocation.getCurrentPosition(
+                (pos) => {
+                    const lat = pos.coords.latitude.toFixed(5);
+                    const lng = pos.coords.longitude.toFixed(5);
+                    input.value = `Titik GPS: ${lat}, ${lng} (https://maps.google.com/?q=${lat},${lng})`;
+                    btn.innerHTML = `<span>✅ Titik GPS Terpasang!</span>`;
+                    playSound('success');
+                    showToast('Koordinat GPS berhasil dimasukkan ke alamat!', 'success');
+                },
+                () => {
+                    btn.innerHTML = `<span>📍 Gunakan Lokasi GPS Saya</span>`;
+                    showToast('Izin lokasi ditolak/tidak aktif. Silakan ketik alamat manual ya!', 'warning');
+                    input.focus();
+                },
+                { timeout: 8000 }
+            );
+        }
+
+        function submitOrderForm(e) {
+            e.preventDefault();
+            const name = document.getElementById('order-name').value.trim();
+            const serviceId = document.getElementById('order-service').value;
+            const detail = document.getElementById('order-detail').value.trim();
+            const location = document.getElementById('order-location').value.trim();
+            const payment = document.getElementById('order-payment').value;
+            const price = Number(document.getElementById('order-deal-price').value) || 15000;
+
+            if (!name || !detail || !location) {
+                showToast('Lengkapi Nama, Detail Titipan, dan Lokasi dulu ya!', 'warning');
+                return;
+            }
+
+            const srv = SERVICES_DATA.find(s => s.id === serviceId) || SERVICES_DATA[0];
+            const orderId = 'FER-' + Math.floor(1000 + Math.random() * 9000);
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+
+            const newOrder = {
+                id: orderId,
+                name,
+                serviceId,
+                serviceTitle: `${srv.icon} ${srv.title}`,
+                detail,
+                location,
+                payment,
+                price,
+                stage: 1,
+                createdAt: `Hari ini, ${timeStr}`
+            };
+
+            savedOrders.unshift(newOrder);
+            saveOrdersToStorage();
+            renderOrders();
+
+            // Show confirmation banner
+            const banner = document.getElementById('order-success-banner');
+            document.getElementById('created-order-id').textContent = orderId;
+            banner.classList.remove('hidden');
+
+            playSound('success');
+            if (typeof confetti === 'function') {
+                confetti({ particleCount: 70, spread: 60, origin: { y: 0.7 } });
+            }
+            showToast(`Order ${orderId} berhasil dibuat & masuk ke Tracker!`, 'success');
+        }
+
+        function buildFormattedOrderMessage() {
+            const name = document.getElementById('order-name').value.trim() || 'Sobat Nitip';
+            const serviceId = document.getElementById('order-service').value;
+            const srv = SERVICES_DATA.find(s => s.id === serviceId) || SERVICES_DATA[0];
+            const detail = document.getElementById('order-detail').value.trim() || '(Belum diisi)';
+            const location = document.getElementById('order-location').value.trim() || '(Belum diisi)';
+            const payment = document.getElementById('order-payment').value;
+            const price = Number(document.getElementById('order-deal-price').value) || 15000;
+
+            return `🔥 *ORDER BARU – PROGRAM NITIP FER* 🔥\n\n` +
+                   `👤 *Nama:* ${name}\n` +
+                   `📌 *Layanan:* ${srv.icon} ${srv.title}\n` +
+                   `📝 *Detail Titipan:* ${detail}\n` +
+                   `📍 *Lokasi/Tujuan:* ${location}\n` +
+                   `💳 *Pembayaran:* ${payment}\n` +
+                   `💰 *Harga Jasa Deal:* *${formatIDR(price)}*\n\n` +
+                   `❤️ _"Lo nitip, gua usahain. Lo butuh, gua bantuin!"_\n` +
+                   `Mohon konfirmasi ya FER, GASSS! 🚀`;
+        }
+
+        function sendOrderToWhatsApp() {
+            playSound('success');
+            const msg = buildFormattedOrderMessage();
+            openWhatsAppLink(msg);
+        }
+
+        function openWhatsAppLink(plainText) {
+            const encoded = encodeURIComponent(plainText);
+            const waUrl = `https://wa.me/6281234567890?text=${encoded}`;
+            const isMobile = /Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+            if (isMobile) {
+                window.location.href = waUrl;
+            } else {
+                const win = window.open(waUrl, '_blank', 'noopener,noreferrer');
+                if (!win) window.location.href = waUrl;
+            }
+        }
+
+        function copyOrderText() {
+            playSound('click');
+            const text = buildFormattedOrderMessage();
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast('Teks pesanan berhasil disalin ke clipboard! 📋', 'success');
+        }
+
+        // ----------------------------------------------------------
+        // 9. SIMULASI LIVE CHAT & NEGOSIASI FER
+        // ----------------------------------------------------------
+        function initChat() {
+            chatMessages = [
+                {
+                    sender: 'fer',
+                    text: '🔥 Halo! Selamat datang di *NITIP FER*! Mau nitip beli makan, ambil-anter barang, tugas sekolah, atau bikin website & pembukuan? Langsung ketik aja, harga bisa kita nego sampai deal!',
+                    time: 'Baru saja'
+                }
+            ];
+            renderChat();
+        }
+
+        function resetChat() {
+            playSound('click');
+            initChat();
+            showToast('Percakapan Live Chat di-reset!');
+        }
+
+        function sendQuickChatMsg(text) {
+            playSound('chat');
+            pushUserMessage(text);
+            triggerFerAutoReply(text);
+        }
+
+        function handleChatSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('chat-text-input');
+            const text = input.value.trim();
+            if (!text) return;
+            input.value = '';
+            playSound('chat');
+            pushUserMessage(text);
+            triggerFerAutoReply(text);
+        }
+
+        function pushUserMessage(text) {
+            const time = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+            chatMessages.push({ sender: 'user', text, time });
+            renderChat();
+        }
+
+        function pushFerMessage(text, actionDeal = null) {
+            const time = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+            chatMessages.push({ sender: 'fer', text, time, actionDeal });
+            playSound('chat');
+            renderChat();
+        }
+
+        function triggerFerAutoReply(userText) {
+            const low = userText.toLowerCase();
+            setTimeout(() => {
+                if (low.includes('makan') || low.includes('kopi') || low.includes('lapar')) {
+                    pushFerMessage(
+                        'Siap gas! 🍔 Mau nitip beli makan/minum di mana nih? Jasa mulai Rp 12.000 aja. Klik tombol di bawah buat langsung kunci harga & isi menu!',
+                        { serviceId: 'food', price: 12000, label: 'Klik untuk Deal Harga Rp 12.000' }
+                    );
+                } else if (low.includes('web') || low.includes('website') || low.includes('landing')) {
+                    pushFerMessage(
+                        'Bisa banget! 💻 Gua biasa garap landing page bisnis, portofolio, sampai web app tugas kuliah. Paket hemat mulai Rp 150.000 (bisa nego sesuai fitur). Mau langsung kunci slot?',
+                        { serviceId: 'vip-web', price: 150000, label: 'Klik untuk Deal Web Rp 150.000' }
+                    );
+                } else if (low.includes('akuntansi') || low.includes('pembukuan') || low.includes('laporan')) {
+                    pushFerMessage(
+                        'Aman! 📊 Gua bisa bantu rapihin jurnal umum, laba rugi, neraca UMKM, atau template Excel otomatis. Mulai Rp 75.000 aja!',
+                        { serviceId: 'vip-accounting', price: 75000, label: 'Klik untuk Deal Akuntansi Rp 75.000' }
+                    );
+                } else if (low.includes('tugas') || low.includes('sekolah') || low.includes('kuliah')) {
+                    pushFerMessage(
+                        'Kirim aja detail tugasnya 📚! Makalah, PPT, rangkuman, atau soal latihan siap gua bantuin. Khusus pelajar/mahasiswa gua kasih harga spesial Rp 20.000!',
+                        { serviceId: 'homework', price: 20000, label: 'Klik untuk Deal Tugas Rp 20.000' }
+                    );
+                } else if (low.includes('hp') || low.includes('servis')) {
+                    pushFerMessage(
+                        'HP kenapa nih bro? 📱 Kalau masalah software, memori penuh, reset, atau bantu cariin sparepart terpercaya langsung gua gas mulai Rp 50.000!',
+                        { serviceId: 'vip-phone', price: 50000, label: 'Klik untuk Deal Servis HP Rp 50.000' }
+                    );
+                } else if (low.includes('desain') || low.includes('logo') || low.includes('poster')) {
+                    pushFerMessage(
+                        'Gass bikin desain kece! 🎨 Poster, feed IG, banner, atau logo siap dikerjain cepat. Mulai Rp 35.000 udah dapet file HD!',
+                        { serviceId: 'vip-design', price: 35000, label: 'Klik untuk Deal Desain Rp 35.000' }
+                    );
+                } else if (low.includes('sibuk') || low.includes('online') || low.includes('ready')) {
+                    pushFerMessage(
+                        'Lagi STANDBY & siap jalan nih! ⚡ Selama masih bisa gua kerjain, pasti gua usahain. Mau nitip apa sekarang?'
+                    );
+                } else if (low.includes('nego') || low.includes('murah') || low.includes('tawar')) {
+                    pushFerMessage(
+                        'Tenang aja, di NITIP FER harga selalu bersahabat 🤝! Sebutin aja budget lo berapa atau klik tombol promo di bawah buat deal cepat:',
+                        { serviceId: calcState.serviceId, price: 15000, label: 'Klik untuk Deal Harga Hemat Rp 15.000' }
+                    );
+                } else {
+                    pushFerMessage(
+                        'Sip, kebaca jelas! 🔥 Selama masih bisa gua kerjain, GASSS! Klik tombol di bawah buat langsung masukin kesepakatan harga ke Form Order ya:',
+                        { serviceId: calcState.serviceId, price: 20000, label: 'Klik untuk Deal Harga Rp 20.000' }
+                    );
+                }
+            }, 450);
+        }
+
+        function applyChatDeal(serviceId, price) {
+            playSound('success');
+            calcState.serviceId = serviceId;
+            calcState.agreedNegoPrice = price;
+            document.getElementById('calc-service').value = serviceId;
+            document.getElementById('order-service').value = serviceId;
+            document.getElementById('order-deal-price').value = price;
+            recalculatePrice();
+            showToast(`DEAL! Harga ${formatIDR(price)} dipasang ke Form Order!`, 'success');
+            focusOrderForm();
+        }
+
+        function renderChat() {
+            const feed = document.getElementById('chat-feed');
+            feed.innerHTML = '';
+
+            chatMessages.forEach(msg => {
+                if (msg.sender === 'user') {
+                    feed.innerHTML += `
+                        <div class="flex justify-end">
+                            <div class="max-w-[82%] bg-gradient-to-r from-brand-orange to-amber-500 text-white px-4 py-2.5 chat-bubble-user shadow-md">
+                                <p class="text-xs sm:text-sm font-medium leading-relaxed">${escapeHTML(msg.text)}</p>
+                                <span class="block text-[10px] text-white/80 text-right mt-1">${msg.time}</span>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    const dealBtnHTML = msg.actionDeal
+                        ? `<button type="button" onclick="applyChatDeal('${msg.actionDeal.serviceId}', ${msg.actionDeal.price})" class="mt-2.5 w-full py-2 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-display font-extrabold text-xs transition active:scale-95">
+                               🤝 [${msg.actionDeal.label}]
+                           </button>`
+                        : '';
+                    feed.innerHTML += `
+                        <div class="flex justify-start">
+                            <div class="max-w-[85%] bg-slate-800/95 border border-slate-700 text-slate-100 px-4 py-3 chat-bubble-fer shadow-md">
+                                <div class="text-[10px] font-extrabold text-brand-electric mb-1">FER (Admin)</div>
+                                <p class="text-xs sm:text-sm leading-relaxed">${escapeHTML(msg.text)}</p>
+                                ${dealBtnHTML}
+                                <span class="block text-[10px] text-slate-400 mt-1.5">${msg.time}</span>
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+
+            feed.scrollTop = feed.scrollHeight;
+        }
+
+        // ----------------------------------------------------------
+        // 10. LIVE ORDER TRACKER & LOCALSTORAGE PERSISTENCE
+        // ----------------------------------------------------------
+        function loadOrdersFromStorage() {
+            try {
+                const raw = localStorage.getItem('nitip_fer_orders_v2');
+                if (raw) {
+                    savedOrders = JSON.parse(raw);
+                } else {
+                    savedOrders = [DEFAULT_SAMPLE_ORDER];
+                    saveOrdersToStorage();
+                }
+            } catch (e) {
+                savedOrders = [DEFAULT_SAMPLE_ORDER];
+            }
+        }
+
+        function saveOrdersToStorage() {
+            try {
+                localStorage.setItem('nitip_fer_orders_v2', JSON.stringify(savedOrders));
+            } catch (e) {}
+            document.getElementById('nav-order-count').textContent = savedOrders.length;
+        }
+
+        function renderOrders() {
+            const container = document.getElementById('orders-container');
+            const query = (document.getElementById('tracker-search-input').value || '').trim().toLowerCase();
+            document.getElementById('nav-order-count').textContent = savedOrders.length;
+
+            const filtered = savedOrders.filter(o =>
+                o.id.toLowerCase().includes(query) ||
+                o.name.toLowerCase().includes(query) ||
+                o.serviceTitle.toLowerCase().includes(query)
+            );
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-10 bg-slate-950/60 border border-slate-800 rounded-2xl">
+                        <p class="text-sm text-slate-400 mb-3">Belum ada pesanan yang cocok dengan pencarian lo.</p>
+                        <button type="button" onclick="focusOrderForm()" class="px-4 py-2 rounded-xl bg-brand-orange text-white text-xs font-extrabold">
+                            Buat Pesanan Baru 🔥
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            const stages = [
+                '1. Chat & Deal Harga',
+                '2. Lagi Dikerjain / OTW',
+                '3. Pengecekan Akhir',
+                '4. Selesai & Diantar!'
+            ];
+
+            container.innerHTML = '';
+            filtered.forEach(order => {
+                const isDone = order.stage >= 4;
+                const progressPercent = (order.stage / 4) * 100;
+
+                let stepsHTML = '';
+                stages.forEach((label, idx) => {
+                    const stepNum = idx + 1;
+                    const active = order.stage >= stepNum;
+                    stepsHTML += `
+                        <div class="flex flex-col items-center text-center">
+                            <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-black mb-1 ${active ? 'bg-emerald-500 text-slate-950 shadow-lg shadow-emerald-500/30' : 'bg-slate-800 text-slate-500'}">
+                                ${active ? '✓' : stepNum}
+                            </div>
+                            <span class="text-[10px] sm:text-xs font-bold ${active ? 'text-white' : 'text-slate-500'}">${label}</span>
+                        </div>
+                    `;
+                });
+
+                container.innerHTML += `
+                    <div class="bg-slate-950 border ${isDone ? 'border-emerald-500/40' : 'border-slate-800'} rounded-2xl p-5 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2.5 py-0.5 rounded-md bg-brand-orange/20 text-brand-orange font-black text-xs">${escapeHTML(order.id)}</span>
+                                    <span class="text-xs text-slate-400">${escapeHTML(order.createdAt)}</span>
+                                </div>
+                                <h3 class="font-display font-extrabold text-base sm:text-lg text-white mt-1">
+                                    ${escapeHTML(order.serviceTitle)} <span class="text-xs font-normal text-slate-400">• oleh ${escapeHTML(order.name)}</span>
+                                </h3>
+                            </div>
+                            <div class="text-left sm:text-right">
+                                <div class="text-xs text-slate-400">Harga Deal (${escapeHTML(order.payment)})</div>
+                                <div class="font-display font-black text-lg text-brand-electric">${formatIDR(order.price)}</div>
+                            </div>
+                        </div>
+
+                        <div class="text-xs text-slate-300 bg-slate-900/90 p-3 rounded-xl border border-slate-800/80 space-y-1">
+                            <div><strong class="text-slate-400">Detail:</strong> ${escapeHTML(order.detail)}</div>
+                            <div><strong class="text-slate-400">Lokasi:</strong> ${escapeHTML(order.location)}</div>
+                        </div>
+
+                        <!-- 4-Stage Visual Progress Bar -->
+                        <div class="space-y-3">
+                            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-brand-orange via-amber-400 to-emerald-400 transition-all duration-500" style="width: ${progressPercent}%"></div>
+                            </div>
+                            <div class="grid grid-cols-4 gap-1">
+                                ${stepsHTML}
+                            </div>
+                        </div>
+
+                        <!-- Interactive Simulator Controls -->
+                        <div class="pt-2 flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-extrabold ${isDone ? 'text-emerald-400' : 'text-amber-300'}">
+                                ${isDone ? '🎉 Status: Pesanan Selesai & Beres!' : `⏳ Status Saat Ini: ${stages[order.stage - 1]}`}
+                            </span>
+                            <div class="flex flex-wrap gap-2">
+                                ${!isDone ? `
+                                    <button type="button" onclick="advanceOrderStage('${order.id}')" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-brand-cyan text-xs font-extrabold border border-brand-cyan/30 transition active:scale-95">
+                                        Simulasi Update Status ▶
+                                    </button>
+                                    <button type="button" onclick="completeOrderNow('${order.id}')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold transition active:scale-95">
+                                        Selesaikan Order ✓
+                                    </button>
+                                ` : `
+                                    <button type="button" onclick="reorderItem('${order.id}')" class="px-3.5 py-2 rounded-xl bg-brand-orange/20 hover:bg-brand-orange text-brand-orange hover:text-white text-xs font-extrabold transition active:scale-95">
+                                        Nitip Lagi 🔁
+                                    </button>
+                                `}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function advanceOrderStage(orderId) {
+            const order = savedOrders.find(o => o.id === orderId);
+            if (!order) return;
+            if (order.stage < 4) {
+                order.stage += 1;
+                saveOrdersToStorage();
+                renderOrders();
+                playSound(order.stage === 4 ? 'success' : 'chat');
+                if (order.stage === 4 && typeof confetti === 'function') {
+                    confetti({ particleCount: 60, spread: 55, origin: { y: 0.7 } });
+                }
+                showToast(`Progres ${order.id} naik ke Tahap ${order.stage}/4!`, 'success');
+            }
+        }
+
+        function completeOrderNow(orderId) {
+            const order = savedOrders.find(o => o.id === orderId);
+            if (!order) return;
+            order.stage = 4;
+            saveOrdersToStorage();
+            renderOrders();
+            playSound('success');
+            if (typeof confetti === 'function') {
+                confetti({ particleCount: 75, spread: 65, origin: { y: 0.7 } });
+            }
+            showToast(`Mantap! Order ${order.id} telah selesai! 🎉`, 'success');
+        }
+
+        function reorderItem(orderId) {
+            const order = savedOrders.find(o => o.id === orderId);
+            if (!order) return;
+            selectServiceEverywhere(order.serviceId, order.detail, true);
+            document.getElementById('order-location').value = order.location;
+        }
+
+        function clearOrderHistory() {
+            playSound('click');
+            savedOrders = [];
+            saveOrdersToStorage();
+            renderOrders();
+            showToast('Semua riwayat pesanan berhasil dihapus.');
+        }
+
+        // ----------------------------------------------------------
+        // 11. SHARE APP & SECURITY HELPERS
+        // ----------------------------------------------------------
+        function shareApp() {
+            playSound('success');
+            const shareData = {
+                title: '🔥 PROGRAM NITIP FER – SEMUA BISA NITIP KE GUA!',
+                text: 'Lagi mager, sibuk, atau butuh bantuan apapun? Nitip ke FER aja! Bisa beli makan, kurir, tugas sekolah, bikin website, desain, & akuntansi. GASSS!',
+                url: window.location.href
+            };
+
+            if (navigator.share) {
+                navigator.share(shareData).catch(() => {});
+            } else {
+                const ta = document.createElement('textarea');
+                ta.value = `${shareData.title}\n${shareData.text}\n${shareData.url}`;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                showToast('Link & info NITIP FER disalin ke clipboard! Tinggal paste ke grup WA 🔥', 'success');
+            }
+        }
+
+        function escapeHTML(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+    </script>
+</body>
+</html>
